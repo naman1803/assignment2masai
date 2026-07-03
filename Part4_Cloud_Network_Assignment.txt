@@ -1,0 +1,93 @@
+Part 4 — Cloud Computing Models and Network Infrastructure
+
+Task 4.1
+
+a)  OSI Layer: Application (Layer 7) Protocol: HTTP Explanation: HTTP
+    allows the browser to send web requests and receive responses from
+    the SARS server.
+
+b)  OSI Layer: Data Link (Layer 2) Technology: Ethernet NIC with Frame
+    Check Sequence (FCS) Explanation: The network card checks the frame
+    for errors and discards corrupted frames.
+
+c)  OSI Layer: Transport (Layer 4) Protocol: TCP Explanation: TCP
+    completes the three-way handshake before application data is
+    transmitted to establish a reliable connection.
+
+d)  OSI Layer: Network (Layer 3) Protocol: IP Explanation: The router
+    examines the destination IP address and forwards the packet to the
+    correct network.
+
+Task 4.2
+
+a)  TCP should be used because student marks must be delivered
+    accurately and in order. TCP provides reliable delivery,
+    acknowledgements and retransmission if packets are lost.
+
+b)  UDP should be used because live video works better with low delay
+    than perfect reliability. TCP retransmissions can cause buffering
+    and lag, making it less suitable for real-time streaming.
+
+Task 4.3
+
+a)  Use Case A: Private cloud because sensitive payroll data and data
+    residency rules require greater control. Use Case B: Public cloud
+    because computing resources can be rented temporarily without buying
+    hardware. Use Case C: Public cloud because the provider manages the
+    shared collaboration platform for all users.
+
+b)  Use Case A: IaaS because the university manages its own operating
+    systems and applications. Use Case B: IaaS because virtual machines
+    can be created and removed as needed. Use Case C: SaaS because users
+    simply access the software through a web browser while the provider
+    manages updates.
+
+c)  Risk 1: Data security and privacy. Mitigation: encrypt data at rest
+    and in transit and enforce strict access controls. Risk 2: Service
+    availability. Mitigation: deploy across multiple regions and
+    maintain backups with failover. Risk 3: Vendor lock-in. Mitigation:
+    use portable standards, containers and avoid provider-specific APIs
+    where possible.
+
+d)  Provider-managed encryption: Advantage: Easy to configure because
+    the provider handles key generation and rotation. Disadvantage: The
+    university has less control over who can access the encryption keys.
+
+Customer-managed encryption: Advantage: The university controls the keys
+and can audit access. Disadvantage: Managing and protecting the keys
+adds extra administrative work.
+
+Recommendation: Customer-managed encryption is the better choice because
+student academic records are sensitive and must remain under the
+university’s control. Keeping control of the encryption keys provides
+stronger security and helps meet compliance requirements.
+
+Task 4.4
+
+a)  Vulnerability 1: 2G had weak encryption. 3G introduced stronger
+    encryption algorithms. Vulnerability 2: 2G authenticated only the
+    user. 3G added mutual authentication so both the user and network
+    verify each other.
+
+b)  SUCI hides the permanent subscriber identity so attackers cannot
+    capture it over the air. This protects users against IMSI catcher
+    attacks.
+
+c)  Enhanced Mobile Broadband (eMBB): Provides very high data speeds.
+    Ultra-Reliable Low-Latency Communications (URLLC): Supports
+    applications needing fast and reliable communication. Massive
+    Machine-Type Communications (mMTC): Connects a very large number of
+    IoT devices. Network Slicing: Creates separate virtual networks
+    optimized for different services.
+
+Task 4.5
+
+a)  The university should use a client-server NOS. It provides
+    centralized authentication and file sharing, making it much easier
+    to manage thousands of devices and enforce role-based access
+    policies than a peer-to-peer network.
+
+b)  A client-server NOS supports centralized user authentication, such
+    as through a directory service. This is important because
+    administrators can manage user accounts and permissions consistently
+    across all 2,000 devices.

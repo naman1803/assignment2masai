@@ -1,0 +1,178 @@
+Part 3 — Cybersecurity Principles and Cryptographic Protocols
+
+Task 3.1
+
+a)  
+
+1.  Login over HTTP and credentials captured:
+
+-   CIA property: Confidentiality
+-   Attack: Passive attack
+
+2.  Attacker replays the session token:
+
+-   CIA property: Confidentiality
+-   Attack: Replay attack
+
+3.  Attacker accesses the student portal using the stolen session:
+
+-   CIA property: Confidentiality
+-   Attack: Session hijacking
+
+4.  Attacker changes a marks record:
+
+-   CIA property: Integrity
+-   Attack: Active attack
+
+b)  The credential capture is a passive attack because the attacker only
+    listens to the network traffic. They do not change or interrupt the
+    communication. Since HTTP is not encrypted, the username and
+    password can be read directly.
+
+Task 3.2
+
+a)  A good 2FA solution is to use a username and password together with
+    a one-time password (OTP) from an authenticator app. After entering
+    the correct password, the student must enter the code shown on their
+    phone. Even if someone steals the password, they still cannot log in
+    without the student’s device.
+
+b)  Using the Principle of Least Privilege:
+
+-   Allow read-only access to student records.
+-   Allow write access to enrollment data.
+-   Deny all access to financial records.
+
+If the account is hacked, the attacker still cannot access financial
+information, reducing the damage.
+
+c)  Hashing is the best choice for checking integrity. A hash value is
+    created when the marks record is stored. When the record is viewed
+    later, a new hash is calculated and compared with the original. If
+    they match, the record has not changed.
+
+Symmetric encryption mainly protects confidentiality, while asymmetric
+encryption is unnecessary if the goal is only to detect changes.
+
+d)  Integrity proves that data has not changed. Non-repudiation proves
+    who signed or approved the data so they cannot deny it later. This
+    requires asymmetric cryptography because only the owner of the
+    private key can create a valid digital signature.
+
+(i) The Registrar should keep the private signing key.
+(ii) The SARS server or authorised users use the public key to verify
+     signatures.
+(iii) If the private key is leaked, an attacker could create fake marks
+      records with valid signatures.
+
+Task 3.3
+
+a)  p = 5, q = 11
+
+n = 5 × 11 = 55
+
+φ(n) = (5 − 1)(11 − 1) = 4 × 10 = 40
+
+Choose e = 3 because gcd(3,40) = 1.
+
+Find d:
+
+3 × 27 = 81
+
+81 mod 40 = 1
+
+Therefore d = 27.
+
+Public key = (3,55)
+
+Private key = (27,55)
+
+b)  
+
+c = 3^3 mod 55
+
+= 27 mod 55
+
+= 27
+
+c)  27^2 ≡ 14 (mod 55)
+
+27^4 ≡ 31 (mod 55)
+
+27^8 ≡ 26 (mod 55)
+
+27^16 ≡ 16 (mod 55)
+
+27 = 16 + 8 + 2 + 1
+
+27^27 = 16 × 26 × 14 × 27 mod 55
+
+= 3
+
+The decrypted message is 3, which matches the original plaintext.
+
+d)  RSA is secure because finding the private key requires factoring n
+    into its prime numbers. For large numbers this is extremely
+    difficult, so knowing the public key alone is not enough to
+    calculate the private key efficiently.
+
+Task 3.4
+
+a)  
+
+A = 5^6 mod 23
+
+= 8
+
+b)  
+
+B = 5^15 mod 23
+
+= 19
+
+c)  
+
+Alice:
+
+19^6 mod 23 = 2
+
+Bob:
+
+8^15 mod 23 = 2
+
+Shared secret = 2.
+
+d)  An attacker can see p, α, A and B but cannot easily calculate the
+    shared key because of the discrete logarithm problem. Without
+    authentication, Diffie-Hellman is vulnerable to a man-in-the-middle
+    attack.
+
+Task 3.5
+
+a)  
+
+1.  The browser sends the supported TLS version, cipher suites and a
+    random value.
+2.  The server replies with its chosen settings, certificate and public
+    key.
+3.  The browser verifies the certificate and both sides create shared
+    session keys.
+4.  Both exchange encrypted Finished messages and begin secure
+    communication.
+
+b)  The firewall blocks access to ports other than 80 and 443,
+    preventing attacks on unused services such as SSH or databases. The
+    IDS can detect attacks like SQL injection over HTTPS, which the
+    firewall would allow because the traffic uses an approved port.
+
+c)  Four OS hardening steps:
+
+-   Install all security updates.
+-   Disable unnecessary services such as Telnet or FTP.
+-   Remove or disable unused accounts and require strong passwords.
+-   Enable a host firewall and allow only required ports.
+
+d)  TLS 1.3 normally uses one round trip instead of two, making
+    connections faster. It also requires forward secrecy using ephemeral
+    key exchange, so old encrypted sessions remain protected even if the
+    server’s private key is compromised later.
